@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Konter HP</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #f0f4f8;
+            color: #333;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        /* Style untuk Ringkasan Stat */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        .stat-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            border-left: 5px solid #2a5298;
+        }
+        .stat-card h3 {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+        .stat-card p {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        /* Layout Utama */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 25px;
+        }
+        @media (max-width: 900px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+        .card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .card h2 {
+            font-size: 1.25rem;
+            color: #1e3c72;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #eef2f5;
+            padding-bottom: 10px;
+        }
+        /* Form Styling */
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #555;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cdd7e1;
+            border-radius: 6px;
+            outline: none;
+            font-size: 0.95rem;
+        }
+        .form-group input:focus, .form-group select:focus {
+            border-color: #2a5298;
+            box-shadow: 0 0 0 3px rgba(42, 82, 152, 0.15);
+        }
+        button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-block {
+            width: 100%;
+            display: block;
+        }
+        .btn-primary {
+            background-color: #2a5298;
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #1e3c72;
+        }
+        .btn-danger {
+            background-color: #e74c3c;
+            color: white;
+            font-size: 0.8rem;
+            padding: 6px 12px;
+        }
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+        /* Tabel Styling */
+        .table-responsive {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+        th, td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eef2f5;
+        }
+        th {
+            background-color: #f8fafc;
+            color: #1e3c72;
+            font-weight: 600;
+        }
+        tr:hover {
+            background-color: #fafdff;
+        }
+        .text-right {
+            text-align: right;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .empty-message {
+            color: #95a5a6;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Sistem Manajemen Konter HP</h1>
+        <p>Aplikasi monitoring stok, merek, dan nilai aset gadget</p>
+    </header>
+
+    <div class="stats-container">
+        <div class="stat-card" style="border-left-color: #2a5298;">
+            <h3>Total Model HP</h3>
+            <p id="statTotalModel">0</p>
+        </div>
+        <div class="stat-card" style="border-left-color: #2ecc71;">
+            <h3>Total Stok Unit</h3>
+            <p id="statTotalStok">0</p>
+        </div>
+        <div class="stat-card" style="border-left-color: #f1c40f;">
+            <h3>Total Nilai Aset</h3>
+            <p id="statTotalAset">Rp 0</p>
+        </div>
+    </div>
+
+    <div class="main-layout">
+        <div class="card">
+            <h2>Tambah Produk Baru</h2>
+            <form id="formHp">
+                <div class="form-group">
+                    <label for="merekHp">Merek / Brand</label>
+                    <select id="merekHp" required>
+                        <option value="">-- Pilih Merek --</option>
+                        <option value="Samsung">Samsung</option>
+                        <option value="Apple (iPhone)">Apple (iPhone)</option>
+                        <option value="Xiaomi">Xiaomi</option>
+                        <option value="Oppo">Oppo</option>
+                        <option value="Vivo">Vivo</option>
+                        <option value="Realme">Realme</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="tipeHp">Tipe Handphone</label>
+                    <input type="text" id="tipeHp" required placeholder="Contoh: Galaxy S24 Ultra">
+                </div>
+                <div class="form-group">
+                    <label for="varianHp">Varian (RAM/Internal)</label>
+                    <input type="text" id="varianHp" required placeholder="Contoh: 12GB/256GB">
+                </div>
+                <div class="form-group">
+                    <label for="hargaHp">Harga Jual (Rp)</label>
+                    <input type="number" id="hargaHp" min="0" required placeholder="0">
+                </div>
+                <div class="form-group">
+                    <label for="stokHp">Stok Awal (Unit)</label>
+                    <input type="number" id="stokHp" min="0" required placeholder="0">
+                </div>
+                <button type="submit" class="btn-primary btn-block">Simpan ke Katalog</button>
+            </form>
+        </div>
+
+        <div class="card table-responsive">
+            <h2>Katalog & Stok Gadget</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Merek</th>
+                        <th>Tipe Handphone</th>
+                        <th>Varian</th>
+                        <th class="text-right">Harga</th>
+                        <th class="text-center">Stok</th>
+                        <th class="text-center">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="listHp">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Inisialisasi DOM & Data lokal
+    const formHp = document.getElementById('formHp');
+    const listHp = document.getElementById('listHp');
+    
+    let dataKonter = JSON.parse(localStorage.getItem('dataKonterHp')) || [];
+
+    // Helper format rupiah
+    function formatRupiah(angka) {
+        return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(angka);
+    }
+
+    // Fungsi update kalkulasi statistik di atas
+    function updateStatistik() {
+        let totalModel = dataKonter.length;
+        let totalStok =
